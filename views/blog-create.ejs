@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Create blog</h1>
+
+    <form action="/blogs" method="post">
+        <label for="title">Blog title</label>
+        <input minlength="3" maxlength="100" type="text" name="title">
+        <br>
+        <br>
+
+        <label for="content">Blog content</label>
+        <textarea minlength="10" maxlength="2000" name="content"></textarea>
+
+        <br>
+        <br>
+
+        <label for="category">Blog Category</label>
+        <input name="category" type="text">
+
+        <br>
+        <br>
+
+        <label for="published">Publish blog</label>
+        <input name="published" type="checkbox">
+
+        <button>Create blog</button>
+    </form>
+</body>
+</html>

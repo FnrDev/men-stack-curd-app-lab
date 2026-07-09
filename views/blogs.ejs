@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include('./partials/navbar.ejs') %>
+    <h1>All blogs</h1>
+    <ul>
+        <% for(let blog of blogs) { %>
+            <li>
+                <%= blog.title %> -
+                <a href="/blogs/<%= blog._id %>">Go to blog</a> -
+                <a href="/blogs/<%= blog._id %>/edit">Edit blog</a>
+                <br>
+                <br>
+                <form action="/blogs/<%= blog._id %>/?_method=DELETE" method="post">
+                    <button>Delete blog</button>
+                </form>
+            </li>
+        <% } %>
+    </ul>
+</body>
+</html>

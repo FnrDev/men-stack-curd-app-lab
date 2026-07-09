@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Edit blog</h1>
+
+    <form action="/blogs/<%= blog._id %>/?_method=PUT" method="post">
+        <label for="title">Blog title</label>
+        <input minlength="3" maxlength="100" type="text" value="<%= blog.title %>" name="title">
+        <br>
+        <br>
+
+        <label for="content">Blog content</label>
+        <textarea minlength="10" maxlength="2000" name="content"><%= blog.content %></textarea>
+
+        <br>
+        <br>
+
+        <label for="category">Blog Category</label>
+        <input value="<%= blog.category %>" name="category" type="text">
+
+        <br>
+        <br>
+
+        <label for="published">Publish blog</label>
+        <input name="published" <%= blog.published ? 'checked' : '' %> type="checkbox">
+
+        <button>Edit blog</button>
+    </form>
+</body>
+</html>
